@@ -236,8 +236,8 @@ function waccView({ w }) {
     <p class="muted">Public-company WACC uses each comparable's own levered beta and market weights with the same cost of debt; CleanCar's private WACC uses the relevered beta and target weights, plus any private-company premium from the slider.</p></div>`;
   h += `<div class="panel"><h3>Market inputs and sources</h3><ul class="sources">
     <li>Risk-free rate ${pct(MARKET_DEFAULTS.rf, 2)}: 10-year U.S. Treasury par yield, 3 Dec 2026 (U.S. Department of the Treasury daily par yield curve).</li>
-    <li>Market risk premium ${pct(MARKET_DEFAULTS.mrp, 2)}: Damodaran implied equity risk premium for the S&amp;P 500, March 2026 (pages.stern.nyu.edu/~adamodar).</li>
-    <li>Mister Car Wash (MCW): 5-year beta 1.29, debt $1,750m, market cap $2,340m, effective tax 26.8%, at the last trade before the May 2026 take-private (stockanalysis.com). Balance sheet ratios from the MCW financials workbook.</li>
+    <li>Market risk premium ${pct(MARKET_DEFAULTS.mrp, 2)}: Damodaran implied equity risk premium for the S&amp;P 500 (trailing 12-month earnings, adjusted payout), 1 Dec 2026 (pages.stern.nyu.edu/~adamodar).</li>
+    <li>Mister Car Wash (MCW): 5-year beta 1.29, debt $1,750m, market cap $2,340m, effective tax 26.8%, at the last trade before its May 2026 take-private by Leonard Green &amp; Partners at $7.00 a share (stockanalysis.com). Balance sheet ratios from the MCW financials workbook.</li>
     <li>Driven Brands (DRVN, car wash and auto services): 5-year beta 0.96, debt $2,220m, market cap $1,940m (stockanalysis.com, Oct 2026); tax rate assumed 25%.</li>
     <li>Marginal tax rate 25%: 21% federal plus Idaho/Utah state rate.</li></ul><p class="muted">Check each figure on the day of the demo and adjust the sliders if they have moved.</p></div>`;
   return h;
@@ -361,7 +361,7 @@ function statementsView() {
   const rr = (label, k, f) => ({ cells: [label, f(rp[k]), f(rc[k]), '', ''] });
   h += '<div class="panel"><h3>Ratios and per-car metrics</h3>' + table(['', esc(p.label), esc(c.label), '', ''], [
     rr('Gross margin', 'grossMargin', pct), rr('EBITDA margin', 'ebitdaMargin', pct), rr('Net margin', 'netMargin', pct), rr('Labor % of revenue', 'laborPct', pct),
-    rr('Current ratio', 'currentRatio', (v) => v.toFixed(2)), rr('Debt to assets', 'debtToAssets', pct), rr('Times interest earned', 'tie', (v) => v.toFixed(2) + 'x'),
+    rr('Current ratio', 'currentRatio', (v) => (Number.isFinite(v) ? v.toFixed(2) : 'n/m (payables carry debit balances)')), rr('Debt to assets', 'debtToAssets', pct), rr('Times interest earned', 'tie', (v) => v.toFixed(2) + 'x'),
     rr('Total asset turnover', 'assetTurnover', (v) => v.toFixed(2) + 'x'), rr('Fixed asset turnover', 'fixedAssetTurnover', (v) => v.toFixed(2) + 'x'), rr('Return on assets', 'roa', pct),
     rr('Revenue per car', 'revPerCar', (v) => fmt$(v, 2)), rr('Labor per car', 'laborPerCar', (v) => fmt$(v, 2)), rr('Chemicals per car', 'chemPerCar', (v) => fmt$(v, 2)), rr('EBITDA per car', 'ebitdaPerCar', (v) => fmt$(v, 2)),
   ]) + '<p class="muted">Comparable MCW ratios (FY2025): current ratio 0.32, debt to assets 58.5%, times interest earned 3.4x, total asset turnover 0.33x, net margin 9.8%.</p></div>';

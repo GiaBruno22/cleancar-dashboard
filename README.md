@@ -72,7 +72,7 @@ GL accounts are grouped by number: 41–45 revenue, 51 labor, 55/18 chemicals an
 | Input | Value | Source |
 |---|---|---|
 | Risk-free rate | 5.08% | 10-year U.S. Treasury par yield, 3 Dec 2026, U.S. Department of the Treasury |
-| Market risk premium | 4.51% | Damodaran implied ERP for the S&P 500, March 2026 |
+| Market risk premium | 4.62% | Damodaran implied ERP for the S&P 500, 1 Dec 2026 |
 | Mister Car Wash (MCW) | β 1.29, debt $1,750m, equity $2,340m, tax 26.8% | stockanalysis.com, last trade before the May 2026 take-private |
 | Driven Brands (DRVN) | β 0.96, debt $2,220m, equity $1,940m, tax 25% (assumed) | stockanalysis.com, Oct 2026 |
 | Benchmark DSO / DIO / DPO | 0.3 / 7.2 / 37.7 days | Mister Car Wash FY2024 balance sheet and cost of revenue |

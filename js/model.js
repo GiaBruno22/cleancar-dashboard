@@ -4,7 +4,7 @@
 
 export const MARKET_DEFAULTS = {
   rf: 0.0508, // 10-year U.S. Treasury par yield, 3 Dec 2026 (U.S. Treasury daily par yield curve)
-  mrp: 0.0451, // Damodaran implied equity risk premium, S&P 500, Mar 2026
+  mrp: 0.0462, // Damodaran implied equity risk premium, S&P 500, 1 Dec 2026
   taxRate: 0.25, // 21% federal + ~4-5% state (Idaho / Utah), used for interest tax shield and Hamada
   sizePremium: 0.0, // optional private-company / size premium added to CAPM
   comps: [
@@ -204,7 +204,7 @@ export function ratios(y) {
     ebitdaMargin: y.ebitda / R,
     netMargin: y.ni / R,
     laborPct: (y.cat.labor || 0) / R,
-    currentRatio: (b.totalCA) / ((b.ap || 0) + (b.cc || 0) + (b.accrued || 0) + (b.deferred || 0) || 1),
+    currentRatio: (() => { const cl = (b.ap || 0) + (b.cc || 0) + (b.accrued || 0) + (b.deferred || 0); return cl > 0 ? b.totalCA / cl : NaN; })(),
     debtToAssets: (b.debt || 0) / b.totalAssets,
     tie: y.ebit / (y.cat.interest || 1),
     assetTurnover: R / b.totalAssets,
