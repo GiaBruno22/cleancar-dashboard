@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Privacy: the page may only load its own files and may not open any network connection
+       to another server. The workbook is read in memory and never leaves the device. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; form-action 'none'; base-uri 'self'">
+  <meta name="referrer" content="no-referrer">
+  <title>CleanCar Site Financial Dashboard</title>
+  <meta name="description" content="Financial statement analysis dashboard for CleanCar site workbooks. Runs entirely in your browser.">
+  <meta name="theme-color" content="#0b5cab">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="icons/icon-192.png" alt="" width="32" height="32">
+      <div>
+        <div class="brand-name">CleanCar Financial Dashboard</div>
+        <div class="brand-sub" id="siteTitle">Upload a site workbook to begin</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span class="privacy-badge" title="The workbook is processed on this device only. The app makes no network requests with your data.">🔒 On-device only</span>
+      <label class="btn" for="fileInput">Open workbook</label>
+      <input type="file" id="fileInput" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
+      <button class="btn ghost" id="installBtn" hidden>Install app</button>
+      <button class="btn ghost" id="printBtn" hidden>Print</button>
+      <button class="btn ghost" id="clearBtn" hidden>Close file</button>
+    </div>
+  </header>
+
+  <main id="landing" class="landing">
+    <div class="drop" id="dropZone">
+      <h1>Site financial statement analysis</h1>
+      <p>Drop a CleanCar site workbook (.xlsx) here, or choose <b>Open workbook</b>.</p>
+      <p class="muted">The app reads the income statement, balance sheet, car counts and the hidden ledger tabs (Data_PL, Data_BS), then builds the cost of capital, a three-statement forecast with an EFN plug, and a working-capital analysis. Next year's workbook in the same layout works the same way.</p>
+      <div class="privacy-box">
+        <h2>Your data stays on this device</h2>
+        <ul>
+          <li>The file is opened with your browser's own file reader and unzipped in memory.</li>
+          <li>Nothing is uploaded: the page's security policy blocks every connection to other servers, and the app has no analytics or AI calls.</li>
+          <li>Nothing is saved. Closing the tab or choosing <b>Close file</b> clears the data.</li>
+          <li>After the first visit the app also works offline.</li>
+        </ul>
+      </div>
+      <p class="error" id="loadError" hidden></p>
+    </div>
+  </main>
+
+  <div id="app" class="app" hidden>
+    <aside class="sidebar" id="sidebar"></aside>
+    <section class="content">
+      <nav class="tabs" id="tabs"></nav>
+      <div id="warnings"></div>
+      <div id="view"></div>
+    </section>
+  </div>
+
+  <footer class="footer">Unaudited management information for classroom analysis. Processing happens in your browser; no data is transmitted.</footer>
+</body>
+</html>
