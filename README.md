@@ -95,10 +95,15 @@ manifest.webmanifest     PWA manifest
 icons/                   app icons
 test/model-check.mjs     Node test: totals tie, balance sheet balances, cash flow ties
 test/inspect.mjs         Node helper that prints the parsed workbook
+test/make-next-year.py   builds a simulated next-year workbook for testing
 ```
 
 Run the tests with Node 18 or later:
 
 ```bash
 node test/model-check.mjs "path/to/site-workbook.xlsx"
+
+# next-year layout test
+python3 test/make-next-year.py "path/to/site-workbook.xlsx" next-year-sim.xlsx
+node test/model-check.mjs next-year-sim.xlsx
 ```
