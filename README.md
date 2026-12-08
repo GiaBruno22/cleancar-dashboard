@@ -1,5 +1,7 @@
 # CleanCar Site Financial Dashboard (Progressive Web App)
 
+**Live app: https://giabruno22.github.io/cleancar-dashboard/**
+
 A browser-only financial statement analysis dashboard for CleanCar site workbooks.
 Open a site workbook (.xlsx) and the app builds:
 
